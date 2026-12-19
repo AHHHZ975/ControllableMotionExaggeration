@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="title" content="Controllable Exaggeration for Generative Motion Models via Training-Time Adaptation and Inference-Time Guidance">
-  <meta name="description" content="A two-stage framework for controllable motion exaggeration through training-time adaptation and inference-time guidance with dynamic movement primitives.">
+  <meta name="description" content="A framework for controllable motion exaggeration through training-time adaptation and inference-time guidance with dynamic movement primitives.">
   <meta name="keywords" content="motion generation, motion synthesis, character animation, exaggeration, diffusion models, flow matching, dynamic movement primitives">
   <meta name="author" content="Amirhossein Zamani, Arianna Rampini, Bruno Roy">
   <meta name="robots" content="index, follow">
@@ -24,7 +24,7 @@
   <meta name="citation_author" content="Rampini, Arianna">
   <meta name="citation_author" content="Roy, Bruno">
   <meta name="citation_publication_date" content="2027">
-  <meta name="citation_conference_title" content="arXiv">
+  <meta name="citation_conference_title" content="International Conference on Learning Representations">
   <meta name="theme-color" content="#2563eb">
 
   <title>Controllable Exaggeration for Generative Motion Models</title>
@@ -81,8 +81,9 @@
                 <span class="author-block"><sup>1</sup> Autodesk Research; <sup>2</sup> Mila – Quebec AI Institute; <sup>3</sup> Concordia University, Montreal, Canada</span>
                 <span class="eql-cntrb"><small><br><sup>*</sup>Corresponding Author</small></span>
               </div>
+              <div class="publication-venue">ICLR 2027</div>
               <div class="column has-text-centered"><div class="publication-links">
-                <span class="link-block"><a href="https://arxiv.org/pdf/2610.12316" class="button is-normal is-rounded is-dark" title="Paper" aria-disabled="true" tabindex="-1"><span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span></a></span>
+                <span class="link-block"><a href="https://arxiv.org/pdf/2610.12316" class="button is-normal is-rounded is-dark" title="Paper" target="_blank" rel="noopener"><span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span></a></span>
                 <span class="link-block"><a href="https://github.com/AHHHZ975/Controllable-Motion-Exaggeration" target="_blank" class="button is-normal is-rounded is-dark"><span class="icon"><i class="fab fa-github"></i></span><span>Code</span></a></span>
                 <span class="link-block"><a href="#video" class="external-link button is-normal is-rounded is-dark"><span class="icon"><i class="fab fa-youtube"></i></span><span>Video</span></a></span>
                 <span class="link-block"><a href="#BibTeX" class="external-link button is-normal is-rounded is-dark"><span class="icon"><i class="fas fa-quote-right"></i></span><span>BibTeX</span></a></span>
@@ -96,23 +97,23 @@
     <section class="section hero is-light">
       <div style="width: 80%; max-width: 2000px; margin: 2rem auto;">
         <img src="static/images/teaser.png" alt="Neutral dance motion and progressively exaggerated outputs" style="width: 100%; display: block; margin-bottom: 1.5rem;">
-        <div class="content has-text-justified"><p>Our approach produces controllable and plausible motion exaggerations from a neutral reference. Increasing the exaggeration scale progressively amplifies the motion while preserving its underlying action intent. We introduce complementary training-time and inference-time strategies that transfer across diffusion and flow-matching motion generators.</p></div>
+        <div class="content has-text-justified"><p>Our approaches let artists control how expressively an action is performed. Increasing the requested exaggeration amplifies characteristic movement while aiming to preserve the underlying action and physical plausibility. We explore two complementary strategies across diffusion and flow-matching motion generators.</p></div>
       </div>
     </section>
 
     <section class="hero is-small is-light" id="video">
       <div class="hero-body"><div class="container">
-        <h2 class="title is-3 has-text-centered">Video Presentation</h2>
+        <h2 class="title is-3 has-text-centered">Teaser Video</h2>
         <div class="columns is-centered has-text-centered"><div class="column is-four-fifths"><div class="publication-video" data-youtube-id="YOUR_YOUTUBE_VIDEO_ID">          
           <iframe width="560" height="315" src="https://www.youtube.com/embed/_zyS-1QtAH4?si=pJ96o-uA6SDG8dRQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        </div></div></div>
+        </div><p class="motion-video-caption">Our ICLR teaser showcases exaggerated motions across different actions, with comparisons primarily to KIMODO and MDM.</p></div></div>
       </div></div>
     </section>
 
     <section class="section hero is-light">
       <div class="container is-max-desktop"><div class="columns is-centered has-text-centered"><div class="column is-four-fifths">
         <h2 class="title is-3">Abstract</h2>
-        <div class="content has-text-justified"><p>Recent motion generative models synthesize physically plausible character motion, but often overlook the animation principles that professionals use to make characters feel alive, expressive, and engaging. We focus on exaggeration and study how to incorporate it into modern text-to-motion pipelines. We introduce a two-stage framework. At training time, we fine-tune pre-trained motion models on a curated, graded exaggeration dataset. At inference time, we formulate exaggeration with dynamic movement primitives (DMPs) and use that formulation to guide diffusion and flow-matching models without additional training. Across MDM, KIMODO, and HY-Motion, our methods increase expressiveness while preserving the neutral motion's intent and physical plausibility.</p></div>
+        <div class="content has-text-justified"><p>Recent motion generative models synthesize physically plausible character motion, but often overlook the animation principles that professionals use to make characters feel alive, expressive, and engaging. We focus on exaggeration and study how to incorporate it into modern text-to-motion pipelines. We introduce two complementary approaches. At training time, we fine-tune pre-trained motion models on a curated, graded exaggeration dataset. At inference time, we formulate exaggeration with dynamic movement primitives (DMPs) and use that formulation to guide diffusion and flow-matching models without additional training. Across MDM, KIMODO, and HY-Motion, our methods increase expressiveness while preserving the neutral motion's intent and physical plausibility.</p></div>
       </div></div></div>
     </section>
 
@@ -120,9 +121,14 @@
       <div class="container is-max-desktop">
         <div class="columns is-centered has-text-centered"><h2 class="title is-3">What do we aim to solve?</h2></div>
         <div class="content has-text-justified">
-          <p>Motion foundation models have made major progress in generating realistic human motion from text. Yet realism alone is not enough for compelling character animation. Professional animators intentionally amplify poses, timing, and trajectories to clarify an action and make it more expressive. Existing generative models do not provide a reliable way to control this exaggeration while keeping the original action recognizable and the resulting motion physically believable.</p>
-          <img src="static/images/qualitative-comparison.png" alt="Baseline and exaggerated motions across multiple motion generators" class="blend-img-background center-image" style="width: 95%; display: block; margin: 2rem auto;">
-          <p>We therefore ask: <strong>Can a generative motion model amplify expression in a controllable manner while preserving action intent and physical plausibility?</strong> Our work addresses this question with two complementary routes: learning exaggeration as a text-controlled attribute during fine-tuning, and introducing exaggeration at inference time while keeping the base motion model frozen.</p>
+          <p>Motion foundation models have made major progress in generating realistic human motion from text. But realistic motion is not necessarily expressive motion. In character animation, artists use large poses, changes in timing, and expressive gestures to emphasize the idea behind an action and make it immediately readable to an audience. Through discussions with professional animators at Autodesk, we learned how the <strong>12 Principles of Animation</strong> guide this process. Our work focuses on one of these principles: <strong>Exaggeration</strong>.</p>
+          <div class="motion-contrast">
+  <div><h3>Physically reasonable motion</h3><p>Can the character move correctly?</p><span>Focus: realistic motion priors</span></div>
+  <div><h3>Expressive character animation</h3><p>Can the audience read the idea immediately?</p><span>Focus: expressive intent guided by animation principles</span></div>
+</div>
+          <p>Models such as MDM and KIMODO (diffusion) and HY-Motion (flow matching) learn realistic motion priors but do not explicitly model exaggeration as a controllable animation principle.</p>
+          <img loading="lazy" src="static/images/qualitative-comparison.png" alt="Baseline and exaggerated motions across multiple motion generators" class="blend-img-background center-image" style="width: 95%; display: block; margin: 2rem auto;">
+          <p>We therefore ask: <strong>How can we formulate and incorporate the Exaggeration principle into motion generative models to create expressive character motion?</strong> We aim to give artists control over how an action is performed, not just what action is generated.</p>
         </div>
       </div>
     </section>
@@ -131,9 +137,15 @@
       <div class="container is-max-desktop">
         <div class="columns is-centered has-text-centered"><h2 class="title is-3">Problem Statement and Preliminaries</h2></div>
         <div class="content has-text-justified">
-          <p>Given a neutral motion generated from a text prompt, our objective is to produce a family of motions with increasing expressive intensity. A successful method should satisfy three properties: the exaggeration level should be controllable, the semantic identity of the action should remain unchanged, and the resulting sequence should remain physically plausible.</p>
-          <img src="static/images/methodology.png" alt="Overview of training-time and inference-time motion exaggeration" class="blend-img-background center-image" style="width: 95%; display: block; margin: 2rem auto;">
-          <p>Dynamic movement primitives provide a useful representation for inference-time control. A DMP decomposes movement into an attractor dynamics term and a learned forcing term that describes the characteristic shape of the trajectory. Scaling the forcing term amplifies that trajectory while preserving the interval boundaries. We use the resulting exaggerated motion as a target that guides the sampling process of a pre-trained generative model.</p>
+          <p>Given a motion condition or a neutral reference, our goal is to produce a family of motions with increasing expressive intensity. Our discussions with animators motivate four design goals:</p>
+          <div class="motion-goals">
+  <div><h3>Controllability</h3><p>Progressively stronger expressive motion as the requested intensity increases.</p></div>
+  <div><h3>Motion-intent preservation</h3><p>Change how an action is performed without changing the action itself.</p></div>
+  <div><h3>Physical plausibility</h3><p>Avoid implausible poses, severe foot penetration, and unrealistic global travel.</p></div>
+  <div><h3>Artist key-pose control</h3><p>Preserve specified key poses while shaping the expressive motion between them.</p></div>
+</div>
+          <img loading="lazy" src="static/images/methodology.png" alt="Overview of training-time and inference-time motion exaggeration" class="blend-img-background center-image" style="width: 95%; display: block; margin: 2rem auto;">
+          <p>The two approaches address complementary aspects of this problem: <strong>training-time adaptation</strong> learns how humans perform exaggerated motions, while <strong>inference-time guidance</strong> formulates the animation principle explicitly and steers a frozen motion generator. They can be used independently or combined.</p>
         </div>
       </div>
     </section>
@@ -141,18 +153,193 @@
     <section class="section hero is-light">
       <div class="container is-max-desktop">
         <div class="columns is-centered has-text-centered"><h2 class="title is-3">Methodology</h2></div>
-        <div class="content has-text-justified">
-          <h3>Training-Time Adaptation</h3>
-          <p>We introduce ExMoCap, a curated motion-capture dataset containing 26 actions performed at five intensity levels, from neutral to extremely exaggerated. We retarget and augment these performances for each model's motion representation, then fine-tune pre-trained generators using LoRA and prior preservation. Text prompts describe the requested exaggeration level, allowing the adapted model to treat expressive intensity as a native, controllable attribute.</p>
-          <img src="static/images/controllable-sft.jpg" alt="Text-controlled exaggeration after supervised fine-tuning" class="blend-img-background center-image" style="width: 95%; display: block; margin: 2rem auto;">
-          <p>The training objective balances exaggeration control with preservation of the pre-trained model's broad motion prior. Prior preservation discourages the adapted model from drifting away from plausible human motion or losing alignment with the input prompt.</p>
+        <div class="content has-text-justified method-intro">
+          <p>Our framework introduces the Exaggeration principle at two different stages of motion generation. The first approach learns exaggeration directly from human performances during fine-tuning. The second defines a controllable exaggeration operator and uses it to steer a pre-trained motion model during sampling. These approaches can be used independently or combined.</p>
+          <div class="method-route-links" aria-label="Methodology sections">
+            <a href="#training-time"><strong>1. Training-Time Adaptation</strong><span>Learn exaggeration as a text-controllable motion attribute.</span></a>
+            <a href="#inference-time"><strong>2. Inference-Time Guidance</strong><span>Formulate exaggeration explicitly and guide the frozen generator.</span></a>
+          </div>
         </div>
-        <div class="content has-text-justified">
-          <h3>Inference-Time Guidance</h3>
-          <p>Our training-free approach first generates a neutral reference motion. The sequence is divided into intervals between key poses, and a DMP is fitted to each interval. Scaling the DMP forcing term produces an exaggerated target whose intensity is controlled continuously by a scalar parameter. During diffusion or flow-matching sampling, gradient-based guidance pulls the generated sequence toward this target while the frozen generative prior regularizes the result.</p>
-          <img src="static/images/controllable-tf.jpg" alt="Training-free DMP-guided controllable exaggeration" class="blend-img-background center-image" style="width: 95%; display: block; margin: 2rem auto;">
-          <p>This formulation requires no additional model training and applies to both diffusion and flow-matching backbones. The guidance strength and exaggeration scale expose a practical trade-off between stronger motion amplification and closer preservation of the neutral action.</p>
-        </div>
+        <article class="content has-text-justified method-approach" id="training-time">
+          <h3 class="method-approach-title">1. Training-Time Adaptation</h3>
+          <p>How do we teach a motion generation model to produce exaggerated motion? One way is to show it how humans actually perform the same action with different degrees of expression. We first construct the motion dataset, prepare its samples for each model, and then fine-tune the models to learn exaggeration through text.</p>
+
+          <section class="method-step" id="exmocap">
+            <h4>1.1 ExMoCap: a graded motion-capture dataset</h4>
+            <div class="dataset-layout">
+            <div>
+              <div class="dataset-stats"><div><strong>26</strong><span>actions</span></div><div><strong>5</strong><span>levels</span></div><div><strong>2</strong><span>professional actors</span></div></div>
+              <p>We designed and collected ExMoCap specifically for this task. Professional actors performed the same actions at five expressive intensities:</p>
+              <ol class="intensity-list" start="0"><li>Neutral</li><li>Slightly exaggerated</li><li>Moderately exaggerated</li><li>Very exaggerated</li><li>Extremely exaggerated</li></ol>
+              <p>Having the same action at several intensities gives the model a direct comparison: it can learn how the performance varies without having to learn a different action.</p>
+            </div>
+            <figure class="motion-demo ">
+  <video controls muted loop playsinline preload="none" poster="static/images/exaggeration/exmocap.png" aria-label="Examples of ExMoCap actions across the five exaggeration levels.">
+    <source src="static/media/exaggeration/exmocap.mp4" type="video/mp4">
+    Your browser does not support video playback.
+  </video>
+  <figcaption>Examples of ExMoCap actions across the five exaggeration levels.</figcaption>
+</figure>
+          </div>
+          </section>
+
+          <section class="method-step" id="motion-preprocessing">
+            <h4>1.2 Data augmentation and model-native retargeting</h4>
+            <p>ExMoCap is much smaller than the datasets used to pre-train motion foundation models. Training directly on the captured performances could therefore cause the models to memorize the dataset or lose some of their previously learned motion capabilities. We expand our dataset with transformations that preserve the action and its exaggeration level.</p>
+            <p>Another challenge is that motion generators use different feature spaces. Rather than modify each model's feature vectors separately, we first retarget the motion-capture samples to a common SMPL-22 skeleton, represented as 3D joint trajectories. This gives us a shared geometric space in which to apply the same augmentations to every backbone.</p>
+            <div class="motion-pipeline">
+            <div><strong>ExMoCap</strong><span>Captured graded performances</span></div>
+            <div><strong>Common skeleton</strong><span>Retarget to SMPL-22 joint trajectories</span></div>
+            <div><strong>Data augmentation</strong><span>Balanced windows, left–right mirroring, smoothed position jitter</span></div>
+          </div>
+            <h5>Label-preserving augmentation</h5>
+            <dl class="method-definition-list">
+              <div><dt>Balanced windowing</dt><dd>We sample a similar number of temporal windows from each performance so that longer recordings do not dominate the training data.</dd></div>
+              <div><dt>Left–right mirroring</dt><dd>We reflect the character motion and exchange its left and right joints. This adds a new performance of the same action at the same intensity.</dd></div>
+              <div><dt>Position jitter</dt><dd>We add small, temporally smoothed changes to the joint positions. These introduce minor variations without substantially changing the action or its expressive intensity.</dd></div>
+            </dl>
+            <h5>Retargeting to each model's native representation</h5>
+            <p>Once the common joint trajectories have been augmented, we convert them separately for MDM, KIMODO, and HY-Motion: resample to the expected frame rate, extract the corresponding features, and normalize them using the pre-trained checkpoint's statistics. Applying augmentation before feature extraction keeps related quantities, such as rotations, velocities, and foot-contact features, consistent rather than perturbing them independently.</p>
+            <div class="table-container model-table"><table class="table is-fullwidth">
+            <thead><tr><th>Backbone</th><th>Motion representation</th><th>Features</th><th>FPS</th><th>Architecture</th></tr></thead>
+            <tbody><tr><th>MDM</th><td>HumanML3D</td><td>263</td><td>20</td><td>Diffusion</td></tr>
+            <tr><th>KIMODO</th><td>SMPL-X-based</td><td>273</td><td>30</td><td>Diffusion</td></tr>
+            <tr><th>HY-Motion</th><td>SMPL-H-based</td><td>201</td><td>30</td><td>Flow matching</td></tr></tbody>
+          </table></div>
+            <p>Consequently, each model receives the expanded dataset in the motion representation and normalization it was originally trained with. We can now fine-tune the backbones without changing their architectures or their native generative objectives.</p>
+          </section>
+
+          <section class="method-step" id="supervised-finetuning">
+            <h4>1.3 Supervised fine-tuning (SFT)</h4>
+            <h5>Learning exaggeration through text conditioning</h5>
+            <p>To make exaggeration a controllable attribute, we combine the action caption with an intensity phrase. For example, the neutral action prompt can be changed to <em>“a person dances, very exaggerated”</em>. As the model sees the same underlying action paired with different performances and intensity descriptions, it learns to associate those text conditions with different levels of motion expression.</p>
+            <p>During fine-tuning, we retain each backbone's original training objective: clean-motion prediction for the diffusion models and velocity-field prediction for the flow-matching model. The key change is that the training examples and their text conditions explicitly encode exaggeration.</p>
+            <h5>LoRA and prior preservation</h5>
+            <p>Because we are adapting large pre-trained models using a relatively small dataset, we use low-rank adaptation (LoRA) to learn a small set of parameter updates while keeping the original model weights frozen. To further protect the model's original motion prior, we include samples from its pre-training data in the fine-tuning batches, alongside our graded exaggeration data.</p>
+            <div class="motion-equation" aria-label="Total loss equals exaggeration loss plus lambda prior times prior loss"><span>ℒ<sub>total</sub> = ℒ<sub>exag</sub> + λ<sub>prior</sub> ℒ<sub>prior</sub></span></div>
+            <p>The exaggeration loss encourages the model to learn expressive motion, while the prior-preservation loss helps it retain its broader motion repertoire and alignment with action prompts. The parameter λ<sub>prior</sub> controls the balance between learning the new attribute and retaining the pre-trained motion prior.</p>
+          </section>
+
+          <section class="method-step" id="text-controllable-exaggeration">
+            <h4>1.4 Text-controllable exaggeration</h4>
+            <p>Varying the textual intensity condition from neutral to extremely exaggerated yields progressively more expressive motion, while the underlying action prompt stays the same.</p>
+            <figure class="motion-demo ">
+  <video controls muted loop playsinline preload="none" poster="static/images/exaggeration/text-control.png" aria-label="Varying the textual intensity condition from neutral to extremely exaggerated yields progressively more expressive motion.">
+    <source src="static/media/exaggeration/text-control.mp4" type="video/mp4">
+    Your browser does not support video playback.
+  </video>
+</figure>
+            <figure class="motion-static-figure">
+    <img loading="lazy" src="static/images/controllable-sft.jpg" alt="Text-controlled exaggeration after supervised fine-tuning across frames" class="blend-img-background center-image">
+    <figcaption>Frame-by-frame results of text-controlled exaggeration after supervised fine-tuning.</figcaption>
+  </figure>
+          </section>
+        </article>
+
+        <article class="content has-text-justified method-approach" id="inference-time">
+          <h3 class="method-approach-title method-heading">2. Inference-Time Guidance</h3>
+          <p>Training-time adaptation learns exaggeration at discrete levels described in text. Alternatively, we may want to take a neutral motion generated by an existing model and continuously adjust its exaggeration without updating any model parameters. To do this, we need both a way to define the desired exaggerated motion and a way to guide the model toward it.</p>
+
+          <section class="method-step" id="dmp-formulation">
+            <h4>2.1 Mathematical formulation of exaggeration</h4>
+            <p>We begin by defining an exaggeration operator ℰ<sub>K</sub> that transforms a neutral motion Q<sub>neut</sub> into a target motion Q<sub>K</sub>. The scalar K controls its intensity: K = 1 reconstructs the neutral motion, and K &gt; 1 amplifies its expressive shape.</p>
+            <div class="motion-equation"><span>Q<sub>K</sub> = ℰ<sub>K</sub>(Q<sub>neut</sub>)</span></div>
+            <h5>Dynamic Movement Primitives (DMPs)</h5>
+            <p>In animation, exaggerating a motion often means emphasizing the swings, arcs, and poses that give an action its character, while still reaching the intended key poses. Dynamic Movement Primitives provide a useful way to separate these two aspects mathematically. For a single motion channel y, a DMP is described by the following second-order differential equation:</p>
+            <figure class="equation-visual dmp-equation-visual">
+              <div class="dmp-annotated">
+                <img src="static/images/exaggeration/dmp-dynamics-equation.png" alt="Tau squared y double dot equals alpha times the quantity beta times g minus y, minus tau times y dot, plus f of x.">
+                <div class="dmp-term goal-term"><span class="term-bracket" aria-hidden="true"></span><strong>Goal-reaching<br>component</strong><span>Spring–damper dynamics</span></div>
+                <div class="dmp-term shape-term"><span class="term-bracket" aria-hidden="true"></span><strong>Movement-shape<br>component</strong><span>Learned forcing term</span></div>
+              </div>
+              <figcaption>The spring–damper term guides the motion toward the goal pose; f(x) describes how the trajectory moves between the poses.</figcaption>
+            </figure>
+            <p>Here, g is the goal value of the motion channel, α and β are gains of the goal-directed dynamics, τ controls the time scale, and x is a phase variable that decreases as the motion progresses. We learn the nonlinear forcing term f(x) from the neutral reference trajectory using weighted basis functions. Since it captures the trajectory's characteristic shape separately from the goal-directed dynamics, scaling this term offers a natural way to model exaggeration.</p>
+          </section>
+
+          <section class="method-step" id="per-interval-dmps">
+            <h4>2.2 Per-interval DMP exaggeration</h4>
+            <h5>Preserving the key poses across a motion sequence</h5>
+            <p>A conventional DMP describes movement between a single starting state and goal. A character motion, however, typically includes several key poses, so one DMP for the entire sequence would not reconstruct the movement well. Instead, we fit a separate DMP to each motion channel between every pair of consecutive key poses. Each interval starts with the ending velocity of the preceding interval to avoid artificial stops at the key poses.</p>
+            <h5>Amplifying the motion shape</h5>
+            <p>Once the forcing term has been learned for each interval, we scale it by K and integrate the dynamical system again. This changes the expressive trajectory between key poses while retaining its goal-reaching component.</p>
+            <div class="motion-equation"><span>f<sup>K</sup>(x) = K f(x)</span><span class="equation-note">K = 1: reconstruct the reference &nbsp; · &nbsp; K &gt; 1: amplify movement shape</span></div>
+            <p>The following example illustrates this process on a neutral walk. Switch between K = 1 and K = 2 to see how amplifying the forcing function changes the joint trajectories and the resulting character motion.</p>
+            <div class="dmp-example">
+            <div class="dmp-controls" aria-label="DMP exaggeration scale">
+              <button type="button" class="dmp-toggle is-active" aria-pressed="true" data-panel="dmp-k1-panel">K = 1 · Reconstruction</button>
+              <button type="button" class="dmp-toggle" aria-pressed="false" data-panel="dmp-k2-panel">K = 2 · Amplification</button>
+            </div>
+            <div id="dmp-k1-panel" class="dmp-panel">
+              <img loading="lazy" src="static/images/exaggeration/dmp-k1-trajectories.png" alt="Per-channel DMP trajectories at K=1 overlap the original trajectories and key poses.">
+              <figure class="motion-demo ">
+  <video controls muted loop playsinline preload="none" poster="static/images/exaggeration/dmp-k1.png" aria-label="K = 1: reconstructing the neutral walk.">
+    <source src="static/media/exaggeration/dmp-k1.mp4" type="video/mp4">
+    Your browser does not support video playback.
+  </video>
+  <figcaption>K = 1: reconstructing the neutral walk.</figcaption>
+</figure>
+            </div>
+            <div id="dmp-k2-panel" class="dmp-panel" hidden>
+              <img loading="lazy" src="static/images/exaggeration/dmp-k2-trajectories.png" alt="Per-channel DMP trajectories at K=2 amplify the forcing term while keeping key poses.">
+              <figure class="motion-demo ">
+  <video controls muted loop playsinline preload="none" poster="static/images/exaggeration/dmp-k2.png" aria-label="K = 2: amplifying the movement shape.">
+    <source src="static/media/exaggeration/dmp-k2.mp4" type="video/mp4">
+    Your browser does not support video playback.
+  </video>
+  <figcaption>K = 2: amplifying the movement shape.</figcaption>
+</figure>
+            </div>
+          </div>
+          </section>
+
+          <section class="method-step" id="frozen-sampler">
+            <h4>2.3 Guide the frozen generative sampler</h4>
+            <p>DMPs provide an explicit way to control exaggeration, but they do not themselves know which character motions are physically plausible. At large K, directly amplifying the trajectories can introduce undesirable poses or unrealistic movement. This is where a pre-trained motion generation model is valuable: its learned motion prior can help regularize the exaggerated trajectory.</p>
+            <h5>From a DMP target to iterative guidance</h5>
+            <p>We first generate a neutral reference from the pre-trained model and apply the DMP exaggeration operator once to obtain a fixed target Q<sub>K</sub>. Then, using the same initial noise as the neutral generation, we repeat the sampling process. At each denoising step s, the model predicts a clean motion estimate, which we move toward the fixed DMP target before performing the next sampling update.</p>
+            <figure class="equation-visual guidance-equation-visual">
+              <div class="guidance-annotated">
+                <div class="guidance-callout callout-guided">Guided clean<br>estimate</div>
+                <div class="guidance-callout callout-prediction">Model's clean<br>prediction</div>
+                <div class="guidance-callout callout-weight">Guidance<br>weight</div>
+                <div class="guidance-callout callout-target">Fixed DMP<br>target</div>
+                <span class="equation-arrow arrow-guided" aria-hidden="true"></span>
+                <span class="equation-arrow arrow-prediction" aria-hidden="true"></span>
+                <span class="equation-arrow arrow-weight" aria-hidden="true"></span>
+                <span class="equation-arrow arrow-target" aria-hidden="true"></span>
+                <img src="static/images/exaggeration/guidance-equation.png" alt="Guided clean estimate equals the model's clean prediction plus the guidance weight times the difference between the fixed DMP target and the model's clean prediction.">
+              </div>
+              <div class="guidance-mobile-key"><span><b>Q̃<sup>(s)</sup></b> Guided clean estimate</span><span><b>Q̂<sup>(s)</sup></b> Model's clean prediction</span><span><b>ω<sub>s</sub></b> Guidance weight</span><span><b>Q<sub>K</sub></b> Fixed DMP target</span></div>
+              <figcaption>At each step, we move the predicted clean motion toward the target and let the frozen model refine the guided sample at the next step.</figcaption>
+            </figure>
+            <h5>Balancing exaggeration with the motion prior</h5>
+            <p>The step-dependent guidance weight ω<sub>s</sub> = ωγ(s) determines how strongly the target influences the predicted motion. Guidance is weak at the earliest, highly noisy steps, increases during the middle of sampling, and is reduced near the end so the model can refine motion quality. In the diffusion formulation, the guided clean estimate is used in the next denoising update; the analogous guidance modifies the flow-matching sampling process. The neutral root trajectory is retained to avoid unnecessary changes in global motion.</p>
+            <figure class="motion-demo ">
+  <video controls muted loop playsinline preload="none" poster="static/images/exaggeration/dmp-guidance.png" aria-label="Neutral motion (gray), direct DMP exaggeration (blue), and DMP-guided generation (red). The frozen sampler regularizes the exaggerated target.">
+    <source src="static/media/exaggeration/dmp-guidance.mp4" type="video/mp4">
+    Your browser does not support video playback.
+  </video>
+  <figcaption>Neutral motion (gray), direct DMP exaggeration (blue), and DMP-guided generation (red). The frozen sampler regularizes the exaggerated target.</figcaption>
+</figure>
+          </section>
+
+          <section class="method-step" id="scalar-controllable-exaggeration">
+            <h4>2.4 Scalar-controllable exaggeration</h4>
+            <p>Unlike the discrete text intensity descriptions learned during fine-tuning, this approach exposes K as a continuous control over the exaggerated target. Increasing K produces stronger target movement, while the guidance strength controls how closely the generated motion follows that target. The trade-off lets users adjust the degree of expressiveness without additional training.</p>
+            <figure class="motion-demo ">
+  <video controls muted loop playsinline preload="none" poster="static/images/exaggeration/scalar-control.png" aria-label="The same dance at progressively stronger scalar settings, from the neutral reference to K = 3, 6, and 10.">
+    <source src="static/media/exaggeration/scalar-control.mp4" type="video/mp4">
+    Your browser does not support video playback.
+  </video>
+  <figcaption>The same dance at progressively stronger scalar settings, from the neutral reference to K = 3, 6, and 10.</figcaption>
+</figure>
+            <figure class="motion-static-figure">
+    <img loading="lazy" src="static/images/controllable-tf.jpg" alt="Training-free DMP-guided controllable exaggeration across frames" class="blend-img-background center-image">
+    <figcaption>Frame-by-frame results of scalar-controlled training-free exaggeration.</figcaption>
+  </figure>
+          </section>
+        </article>
       </div>
     </section>
 
@@ -162,25 +349,31 @@
         <div class="content has-text-justified">
           <p>We evaluate controllability, physical amplification, action preservation, and perceptual quality across MDM, KIMODO, and HY-Motion. The experiments compare supervised fine-tuning, training-free DMP guidance, and their combination with the corresponding pre-trained baselines.</p>
           <h3>Qualitative Comparison Across Backbones</h3>
-          <img src="static/images/mdm-hymotion.jpg" alt="Qualitative results for MDM and HY-Motion" class="blend-img-background center-image" style="width: 95%; display: block; margin: 2rem auto;">
+          <img loading="lazy" src="static/images/mdm-hymotion.jpg" alt="Qualitative results for MDM and HY-Motion" class="blend-img-background center-image" style="width: 95%; display: block; margin: 2rem auto;">
           <p>Across diffusion and flow-matching models, our framework increases pose amplitude and characteristic movement while retaining the action and its temporal progression. The examples illustrate that the same control strategy transfers across different model families and motion representations.</p>
         </div>
         <div class="content has-text-justified">
           <h3>Supervised and Training-Free Exaggeration</h3>
-          <img src="static/images/kimodo-sft-tf.jpg" alt="KIMODO supervised and training-free exaggeration results" class="blend-img-background center-image" style="width: 85%; display: block; margin: 2rem auto;">
+          <img loading="lazy" src="static/images/kimodo-sft-tf.jpg" alt="KIMODO supervised and training-free exaggeration results" class="blend-img-background center-image" style="width: 85%; display: block; margin: 2rem auto;">
           <p>Supervised fine-tuning provides the strongest direct control over requested exaggeration levels. Training-free guidance offers continuous control without updating the model and restores plausibility compared with unconstrained DMP amplification. Combining both strategies yields the strongest physical exaggeration, with a larger departure from the neutral action.</p>
         </div>
         <div class="content has-text-justified">
           <h3>Controllability and Physical-Intensity Ablations</h3>
-          <img src="static/images/ablation-classifier.png" alt="Classifier-based exaggeration control ablation" class="blend-img-background center-image" style="width: 95%; display: block; margin: 2rem auto;">
+          <img loading="lazy" src="static/images/ablation-classifier.png" alt="Classifier-based exaggeration control ablation" class="blend-img-background center-image" style="width: 95%; display: block; margin: 2rem auto;">
           <p>The classifier-based evaluation measures whether generated motions follow the requested exaggeration progression. Increasing LoRA capacity strengthens exaggeration control, while prior preservation protects prompt adherence and the quality of the learned motion distribution.</p>
-          <img src="static/images/ablation-physical.png" alt="Physical motion intensity ablation" class="blend-img-background center-image" style="width: 95%; display: block; margin: 2rem auto;">
+          <img loading="lazy" src="static/images/ablation-physical.png" alt="Physical motion intensity ablation" class="blend-img-background center-image" style="width: 95%; display: block; margin: 2rem auto;">
           <p>Root-relative range of motion quantifies the magnitude of physical amplification. The selected operating points balance stronger exaggeration with text-motion alignment and preservation of the source action.</p>
         </div>
         <div class="content has-text-justified">
           <h3>User Study</h3>
-          <p>We conducted a perceptual study with 20 participants across 320 evaluations. Participants identified the most exaggerated and most neutral motions, then assessed whether exaggerated outputs preserved the source action. The highest requested level was selected as the most exaggerated in 81.8% of comparisons, and 76.7% of the action-preservation ratings were positive overall.</p>
-          <img src="static/images/user-study.jpg" alt="Representative questions and findings from the perceptual study" class="blend-img-background center-image" style="width: 90%; display: block; margin: 2rem auto;">
+          <p>We conducted perceptual evaluations with 25 general users and 34 expert users. Participants assessed whether the intended exaggeration was recognizable and whether exaggerated outputs retained the underlying action.</p>
+          <div class="study-charts"><div class="study-chart"><h4>Exaggeration</h4><table class="study-table"><thead><tr><th scope="col">Model</th><th scope="col">General<br><small>n = 25</small></th><th scope="col">Expert<br><small>n = 34</small></th></tr></thead><tbody><tr class=""><th scope="row">KIMODO</th><td><span class="study-value"><span class="study-track"><span class="study-bar general" style="width:86.7%"></span></span><strong>86.7%</strong></span></td><td><span class="study-value"><span class="study-track"><span class="study-bar expert" style="width:79.4%"></span></span><strong>79.4%</strong></span></td></tr><tr class=""><th scope="row">HY-Motion</th><td><span class="study-value"><span class="study-track"><span class="study-bar general" style="width:79.2%"></span></span><strong>79.2%</strong></span></td><td><span class="study-value"><span class="study-track"><span class="study-bar expert" style="width:82.4%"></span></span><strong>82.4%</strong></span></td></tr><tr class=""><th scope="row">MDM</th><td><span class="study-value"><span class="study-track"><span class="study-bar general" style="width:72.0%"></span></span><strong>72.0%</strong></span></td><td><span class="study-value"><span class="study-track"><span class="study-bar expert" style="width:70.6%"></span></span><strong>70.6%</strong></span></td></tr><tr class="study-overall"><th scope="row">Overall</th><td><span class="study-value"><span class="study-track"><span class="study-bar general" style="width:82.3%"></span></span><strong>82.3%</strong></span></td><td><span class="study-value"><span class="study-track"><span class="study-bar expert" style="width:78.2%"></span></span><strong>78.2%</strong></span></td></tr></tbody></table></div><div class="study-chart"><h4>Action preservation</h4><table class="study-table"><thead><tr><th scope="col">Model</th><th scope="col">General<br><small>n = 25</small></th><th scope="col">Expert<br><small>n = 34</small></th></tr></thead><tbody><tr class=""><th scope="row">KIMODO</th><td><span class="study-value"><span class="study-track"><span class="study-bar general" style="width:83.2%"></span></span><strong>83.2%</strong></span></td><td><span class="study-value"><span class="study-track"><span class="study-bar expert" style="width:87.6%"></span></span><strong>87.6%</strong></span></td></tr><tr class=""><th scope="row">HY-Motion</th><td><span class="study-value"><span class="study-track"><span class="study-bar general" style="width:56.0%"></span></span><strong>56.0%</strong></span></td><td><span class="study-value"><span class="study-track"><span class="study-bar expert" style="width:79.4%"></span></span><strong>79.4%</strong></span></td></tr><tr class=""><th scope="row">MDM</th><td><span class="study-na">N/A</span></td><td><span class="study-na">N/A</span></td></tr><tr class="study-overall"><th scope="row">Overall</th><td><span class="study-value"><span class="study-track"><span class="study-bar general" style="width:78.7%"></span></span><strong>78.7%</strong></span></td><td><span class="study-value"><span class="study-track"><span class="study-bar expert" style="width:86.3%"></span></span><strong>86.3%</strong></span></td></tr></tbody></table></div></div>
+          <p class="study-caption">Reported positive responses (%). Action-preservation results for MDM were not reported (N/A). Overall values are the aggregates reported in the presentation.</p>
+          <p>Both groups recognize the intended exaggeration. Expert users rate action preservation especially positively overall (86.3%), compared with 78.7% among general users.</p>
+          <figure class="motion-static-figure">
+    <img loading="lazy" src="static/images/user-study.jpg" alt="Representative questions from the perceptual user study" class="blend-img-background center-image">
+    <figcaption>Representative user-study questions.</figcaption>
+  </figure>
         </div>
       </div>
     </section>
@@ -196,16 +389,33 @@
       <div class="container is-max-desktop content">
         <div class="content has-text-justified"><p>If you find this study useful in your work, we kindly ask that you cite it using the following format.</p></div>
         <div class="bibtex-header"><h2 class="title">BibTeX</h2><button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard"><i class="fas fa-copy"></i><span class="copy-text">Copy</span></button></div>
-        <pre id="bibtex-code"><code>@inproceedings{zamani2026controllable,
+        <pre id="bibtex-code"><code>@inproceedings{zamani2027controllable,
   title={Controllable Exaggeration for Generative Motion Models via Training-Time Adaptation and Inference-Time Guidance},
   author={Zamani, Amirhossein and Rampini, Arianna and Roy, Bruno},
-  booktitle={arXiv},
-  year={2026},
+  booktitle={International Conference on Learning Representations},
+  year={2027},
   url={https://arxiv.org/pdf/2610.12316}
 }</code></pre>
       </div>
     </section>
   </main>
+  <script>
+    document.querySelectorAll('.dmp-toggle').forEach(function(button) {
+      button.addEventListener('click', function() {
+        const example = button.closest('.dmp-example');
+        example.querySelectorAll('.dmp-toggle').forEach(function(tab) {
+          const active = tab === button;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-pressed', String(active));
+        });
+        example.querySelectorAll('.dmp-panel').forEach(function(panel) {
+          const active = panel.id === button.dataset.panel;
+          if (!active) panel.querySelectorAll('video').forEach(function(video) { video.pause(); });
+          panel.hidden = !active;
+        });
+      });
+    });
+  </script>
 
   <footer class="footer"><div class="container"><div class="columns is-centered"><div class="column is-8"><div class="content">
     <p>This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page. You are free to borrow the source code of this website; we only ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
